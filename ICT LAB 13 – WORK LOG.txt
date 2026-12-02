@@ -1,0 +1,247 @@
+                                                  ICT LAB 13 – WORK LOG
+
+Roll Number: BSCS26060
+Project: RAG-Based PDF Chatbot
+
+Task 1: Create GitHub Repository
+
+What I did:
+I created a new repository on GitHub to keep all my ICT capstone project files in one place.
+
+Settings or values used:
+Repository name: `bscs26060\_ICT\_project`
+
+Problems and fixes:
+I did not face any major problems while creating the repository.
+
+Result:
+My GitHub repository was created successfully.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Task 2: Create a Text File for API Keys
+
+What I did:
+I created a text file named `api\_keys.txt` to save all the API keys and account details needed for this project.
+
+Settings or values used:
+File name: `api\_keys.txt`
+
+Problems and fixes:
+I did not face any problems while creating the file.
+
+Result:
+The file was created successfully, and I used it to keep my API safe at one place and it is more convenient.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Task 3: Create a Groq Account and Get an API Key
+
+What I did:
+I signed up for a Groq account and generated an API key. This key is used to connect the AI model with my chatbot.
+
+Problems and fixes:
+I did not face any major problems while creating the account or generating the key.
+
+Result:
+I successfully created my Groq account and obtained the API key.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Task 4: Create a Pinecone Account and Get an API Key
+
+What I did:
+I created a Pinecone account and generated an API key.
+
+Settings or values used:
+Service: Pinecone
+
+Problems and fixes:
+I did not face any major problems during the account setup.
+
+Result:
+My Pinecone account was created successfully, and I obtained the required API key.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Task 5: Create a Cloudflare Account
+
+What I did:
+I created a Cloudflare account and collected my Account ID and API token. I used Cloudflare Workers AI for generating embeddings from the PDF text.
+
+Settings or values used:
+Service: Cloudflare Workers AI
+Embedding model: `@cf/baai/bge-large-en-v1.5`
+Vector dimension: 1024
+
+Problems and fixes:
+I did not face any major problems while setting up my account and selecting the embedding model.
+
+Result:
+I successfully set up my Cloudflare account and selected the required embedding model.
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Task 6: Open the Notebook and Set Up Connections
+
+What I did:
+I uploaded the provided notebook to Google Colab and saved a copy in my Google Drive. After that, I added the required connection details for Cloudflare, Pinecone and Groq.
+
+Settings or values used:
+Notebook name: `bscs26060\_ICT\_Lab13.ipynb`
+Embedding model: `@cf/baai/bge-large-en-v1.5`
+Pinecone index name: `bscs26060-chunk500`
+
+Problems and fixes:
+I checked the connection details and made sure the Pinecone index name was the same wherever it was used in the notebook.
+
+Result:
+I completed the basic notebook setup and prepared it for the next steps.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Task 7: Pass the PDF and Create Embeddings
+
+What I did:
+I uploaded the provided PDF to Google Colab. Then I extracted its text, divided it into smaller chunks and used Cloudflare to generate embeddings. These embeddings were stored in Pinecone.
+
+Settings or values used:
+Chunk size: 500
+Chunk overlap: 50
+Index name: `bscs26060-chunk500`
+Embedding dimension: 1024
+
+Problems and fixes:
+I did not face any major problems
+
+Result:
+1253 text chunks created and embeddings
+embedding dimensions 1024
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Task 8: Write Your Own System Prompt
+
+What I did:
+I wrote my own system prompt to guide the chatbot on how to answer questions using the information provided in the PDF.
+
+Settings or values used:
+My system prompt included four main things:
+
+1. The role and purpose of the chatbot.
+2. Instructions to use the PDF as its main source of information.
+3. Rules to follow when answering questions, especially when information is not available in the PDF.
+4. The required answer style, length and format.
+
+My system prompt:
+ your job is that you give answer of the question asked by the
+ user and answer these questions only from the uploaded source
+ and exact wordings without extracting any info from the external
+ source and if the answer of the specific question is not present
+ in the pdf  uploaded by the user you should simply output
+       "Answer is not present in the uploaded pdf"
+
+Problems and fixes:
+I did not face any major problems
+
+
+Result:
+I added my system prompt to Section 4 of the notebook so the chatbot could follow my instructions while answering questions.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Task 9: Create Three Indexes with Different Chunk Settings
+
+What I did:
+I created three different Pinecone indexes using different chunk sizes and overlaps. The purpose was to compare how chunk size affects the chatbot's answers.
+
+Settings or values used:
+
+Setup A – Small chunks
+- Chunk size: 200
+- Chunk overlap: 20
+- Index name: `bscs26060-chunk200`
+- Number of chunks:3288
+
+Setup B – Medium chunks
+- Chunk size: 500
+- Chunk overlap: 50
+- Index name: `bscs26060-chunk500`
+- Number of chunks: 1253
+
+Setup C – Large chunks
+- Chunk size: 1000
+- Chunk overlap: 100
+- Index name: `bscs26060-chunk1000`
+- Number of chunks: 638
+
+Problems and fixes:
+I did not face any major problems
+
+Result:
+all the three chunk size/overlap were formed in the pinecone
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Task 10: Test All Three Indexes with the Same Question
+
+What I did:
+I started testing the three Pinecone indexes to see how different chunk sizes affect the chatbot's responses. I planned to ask the same question for each setup so that I could compare their answers fairly.
+
+**Settings or values used:**
+Setup A: `bscs26060-chunk200`
+Setup B: `bscs26060-chunk500`
+Setup C: `bscs26060-chunk1000`
+
+Question asked:
+What is deep learning?
+Chatbot answers:
+Setup A:
+ 200 chunk
+Deep learning is described in the PDF as follows:
+“Deep learning is a subset of methods in the machine learning toolbox, primarily using artificial neural networks, which are a class of algorithm loosely”
+“Deep learning is a subset of methods for machine learning.”
+
+ 
+Setup B:
+500 chunk
+A field of study that gives computers the ability to learn without being explicitly programmed.
+
+Setup C: 
+1000 chunks 
+Deep learning is a subset of machine learning methods that uses artificial neural networks (brain inspired algorithms) to enable computers to learn and perform tasks such as computer vision, natural language processing, and speech recognition. It focuses on building and training multi layer neural models to solve practical problems rather than pursuing general artificial intelligence.
+
+
+Problems and fixes:
+While working on this task, I received an HTTP 429 error from Cloudflare Workers AI. After checking the error message, I found out that my daily free allocation of 10,000 neurons had been used up. I identified the issue and stopped repeating the embedding requests.
+
+Result:
+then I wait for the reset of the allocation
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Task 11: Clean Your Notebook Before Sharing
+
+What I did:
+I prepared my notebook for sharing by replacing my actual API credentials with placeholder values. This step is important to keep my accounts and API keys safe.
+
+Settings or values used:
+- `YOUR\_PINECONE\_API\_KEY`
+- `YOUR\_GROQ\_API\_KEY`
+- `YOUR\_CLOUDFLARE\_API\_TOKEN`
+- `YOUR\_CLOUDFLARE\_ACCOUNT\_ID`
+
+Problems and fixes:
+I did not face any major problems
+
+Result:
+Confirm after checking that all real API keys have been removed from the notebook and its outputs.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Task 12: Keep a Log File
+
+What I did:
+I created a separate text file to keep a record of my work throughout Lab 13. I included the steps I followed, the settings I used, the problems I faced and the results of each task.
+
+Settings or values used:
+File name: `bscs26060\_ICT\_log.txt`
+
+Problems and fixes:
+I did not face any major problems while creating the log file.
+
+Result:
+I successfully prepared my work log to document the progress of my ICT Lab 13 project.

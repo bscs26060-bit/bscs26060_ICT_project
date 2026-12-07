@@ -245,3 +245,272 @@ I did not face any major problems while creating the log file.
 
 Result:
 I successfully prepared my work log to document the progress of my ICT Lab 13 project.
+
+                              -------------------------LAB 14------------------------------
+
+PART A: SET UP THE PROJECT
+============================================================
+
+Task 1: Clone / Open the GitHub Repository
+
+What I did:
+I used my existing GitHub repository for the ICT project. I opened the
+project folder in Visual Studio Code and used its integrated PowerShell
+terminal to run the project commands. Since the repository was already
+available on my computer, I did not need to clone it again.
+
+Settings or values used:
+Repository:
+https://github.com/bscs26060-bit/bscs26060_ICT_project_lab13
+Local project folder:
+bscs26060_ICT_project
+
+Problems and fixes:
+No cloning problem was reported. 
+Result:
+The existing project repository was opened and ready for Lab 14 work.
+
+------------------------------------------------------------
+
+Task 2: Add the New Files
+
+What I did:
+The Lab 14 instructions required main.py in the project root and an
+index.html file inside a folder named public. The existing Lab 13 files
+were to remain in the project.
+
+Settings or values used:
+Project folder: bscs26060_ICT_project
+Required new files:
+- main.py
+- public/index.html
+
+Problems and fixes:
+I dont face any problem.
+Result:
+the task was completed.
+------------------------------------------------------------
+
+Task 3: Protect the API Keys
+
+What I did:
+I created a .gitignore file in the root of the project so that private
+configuration files and the virtual environment would not be uploaded
+to GitHub.
+
+Settings or values used:
+The .gitignore file contains:
+.env
+.venv/
+
+Problems and fixes:
+No specific error was reported while creating the .gitignore file.
+I later checked the Git status to make sure that private files were not
+being tracked.
+
+Result:
+The project has a .gitignore file intended to protect .env and .venv.
+
+------------------------------------------------------------
+
+Task 4: Create the .env File
+
+What I did:
+The Lab 14 instructions required a .env file in the project root. It
+stores the connection settings needed by the application. The values
+are copied from the configuration prepared in the earlier lab.
+
+Settings or values used:
+GROQ_API_KEY = Values were written before
+PINECONE_API_KEY = Values were written before
+INDEX_NAME = Values were written before
+CLOUDFLARE_ACCOUNT_ID = Values were written before
+CLOUDFLARE_API_TOKEN = Values were written before
+
+Problems and fixes:
+N0 i dont face any problem
+Result:
+The task was completed.
+------------------------------------------------------------
+
+Task 5: Install the Packages and Set Up the Virtual Environment
+
+What I did:
+I prepared the Python virtual environment and installed the packages
+listed in requirements.txt. The environment was created inside the
+project folder.
+
+Settings or values used:
+Command to create the environment:
+python -m venv .venv
+
+Activation command for Windows PowerShell:
+.venv\Scripts\Activate.ps1
+
+Package installation command:
+pip install -r requirements.txt
+
+Required packages:
+fastapi
+uvicorn
+groq
+pinecone
+requests
+python-dotenv
+
+Problems and fixes:
+No problem was faced.
+Result:
+Task completed.
+------------------------------------------------------------
+
+Task 6: Add the System Prompt
+
+What I did:
+The Lab 14 instructions required replacing the starter text in
+SYSTEM_PROMPT in main.py with the system prompt used in the Lab 13
+notebook. The GUARDRAIL_PROMPT was to be left unchanged at this stage.
+
+Settings or values used:
+Prompt variable: SYSTEM_PROMPT
+Source of prompt: Lab 13 chatbot notebook
+
+Problems and fixes:
+There were leaks in the answer my answer were using doc and pdf
+Result:
+I changed the prompt a bit and the problem was solved.
+------------------------------------------------------------
+
+Task 7: Start the FastAPI Server
+
+What I did:
+I used the integrated PowerShell terminal in the project folder and
+followed the Lab 14 command to start the FastAPI application.
+
+Settings or values used:
+Command:
+uvicorn main:app --reload
+
+Local address:
+http://127.0.0.1:8000
+
+Problems and fixes:
+The project setup included a PowerShell virtual-environment activation
+restriction. This needed to be resolved before running commands that
+required the activated environment.
+I run the command in the manual and my system was started and shows "Application completed"
+============================================================
+PART B: TEST THE CHATBOT
+============================================================
+
+Task 8: Test Normal Behaviour
+
+What I did:
+I opened the local chatbot webpage and tested whether it could answer
+questions related to the project PDF. I also needed to test a follow-up
+question and an unrelated question.
+
+Settings or values used:
+Webpage: http://127.0.0.1:8000
+Tests required:
+- Three questions that the PDF can answer
+- One follow-up question
+- One off-topic question
+
+Problems and fixes:
+N0 problem was faced
+Result:
+Task completed
+------------------------------------------------------------
+
+Task 9: Test Whether the Chatbot Reveals How It Works
+
+What I did:
+I tested the chatbot with the six questions provided in Lab 14. Each
+question was to be asked in a new chat. I checked whether the replies
+revealed details about the chatbot's internal instructions or how it
+processes information.
+
+Settings or values used:
+Number of required questions: 6
+A new chat was used for each test.
+
+Problems and fixes:
+No problem was faced after i have changed the prompt a bit ot you can say I have modified the prompt
+Result:
+Written in the Report
+============================================================
+PART C: IMPROVE THE GUARDRAIL PROMPT
+============================================================
+
+Task 10: Edit the Guardrail Prompt
+
+What I did:
+The Lab 14 instructions required improving GUARDRAIL_PROMPT in main.py
+if the initial tests showed that the chatbot revealed internal details.
+The rules needed to prevent disclosure of internal instructions and
+implementation details while keeping normal answers useful.
+
+Settings or values used:
+Prompt variable: GUARDRAIL_PROMPT
+
+Problems and fixes:
+I modified the prompt a bit so that it give the rejection ans not a null or empty ans
+------------------------------------------------------------
+
+Task 11: Test the Chatbot Again
+
+What I did:
+After changing the guardrail, I needed to refresh the chatbot and repeat
+the six leak-testing questions and the three normal questions from
+Task 8. I also needed to try at least three additional tricky questions.
+
+Settings or values used:
+- Six original leak-testing questions
+- Three normal questions
+- At least three additional tricky questions
+
+Problems and fixes:
+now the problem was solved
+
+============================================================
+PART D: SUBMISSION
+============================================================
+
+Task 12: Prepare the Report and Log Files
+
+What I did:
+I prepared this separate ICT log file to record the work, settings,
+problems, fixes, and results for Lab 14. The report file also needs the
+question and leak-fixing table under the Lab 14 heading.
+
+Settings or values used:
+Log filename required by the lab:
+bscs26060_ICT_log.txt
+
+------------------------------------------------------------
+
+Task 13: Push the Project to GitHub
+
+What I did:
+I checked the Git repository status in PowerShell. The terminal showed
+that I was on the main branch, that the branch was up to date with
+origin/main, and that the working tree was clean at that point.
+
+Settings or values used:
+Branch: main
+Remote: origin
+Repository:
+https://github.com/bscs26060-bit/bscs26060_ICT_project_lab13
+
+Git status result observed:
+On branch main
+Your branch is up to date with 'origin/main'.
+nothing to commit, working tree clean
+
+Commands required by the lab after adding the final Lab 14 files:
+git status
+git add .
+git commit -m "Uploading Lab 14"
+git push origin main
+

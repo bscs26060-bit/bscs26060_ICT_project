@@ -514,3 +514,51 @@ git add .
 git commit -m "Uploading Lab 14"
 git push origin main
 
+ --------------------------------------LAB 15--------------------------------
+ 
+
+ Task 1:
+What I Did: Opened my project in VS Code and inspected its frontend and backend files.
+
+Settings or Values Used:** VS Code, Python, FastAPI.
+
+Problems and Fixes: No major problems.
+
+Result: Successfully identified the project structure.
+
+---
+ Task 2:
+What I Did: Used Antigravity AI to improve the chatbot design using HTML, CSS and JavaScript.
+
+Settings or Values Used:`index.html`, `style.css`, `script.js`.
+
+Problems and Fixes:The original design was basic, so I worked on making it more modern like ChatGPT and Gemini.
+
+Result:Created and updated the frontend files.
+
+---
+
+ Task 3: Running the Application
+ What I Did:Activated the virtual environment and ran the application using Uvicorn.
+
+Settings or Values Used: `uvicorn main:app --reload`
+
+Problems and Fixes: The homepage opened, but some frontend files did not load.
+
+---
+
+Task 4: Fixing Frontend Errors
+What I Did:Checked the `public` folder, HTML references and FastAPI configuration.
+Settings or Values Used: FastAPI, CSS, JavaScript, `public/`.
+Result: Identified the cause; final fix is pending.
+
+---
+
+ Task 5: GitHub and Deployment
+What I Did: Prepared to push the project to GitHub and deploy it using Vercel.
+
+Settings or Values Used:Git, GitHub, Vercel and required environment variables.
+Result: GitHub push and Vercel deployment are still pending.
+
+---
+
